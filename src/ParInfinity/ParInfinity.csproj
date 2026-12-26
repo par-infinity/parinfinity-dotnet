@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo><!-- setting GenerateAssemblyInfo to false causes this bug https://github.com/dotnet/project-system/issues/3934 -->
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>ParInfinity</AssemblyName>
+    <PackageId>ParInfinity</PackageId>
+    <OutputType>Library</OutputType>
+    <Authors>PAR Infinity</Authors>
+    <Company>PAR Infinity</Company>
+    <AssemblyTitle>PAR Infinity SDK</AssemblyTitle>
+    <Description>.NET SDK for the PAR Infinity CPaaS API</Description>
+    <Copyright>Copyright (c) 2026 PAR Infinity Ltd</Copyright>
+    <RootNamespace>ParInfinity</RootNamespace>
+    <Version>0.1.0</Version>
+    <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\ParInfinity.xml</DocumentationFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://par-infinity.com</PackageProjectUrl>
+    <NoWarn>$(NoWarn);CS1584;CS1658;CS1591</NoWarn>
+    <Nullable>annotations</Nullable>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="JsonSubTypes" Version="2.0.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Polly" Version="8.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+</Project>

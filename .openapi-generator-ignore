@@ -1,0 +1,14 @@
+# Handwritten or not needed: the generator leaves these alone
+README.md
+git_push.sh
+.travis.yml
+.gitlab-ci.yml
+.github/**
+appveyor.yml
+ParInfinity.sln
+src/ParInfinity.Test/**
+src/ParInfinity/ParInfinity.csproj
+src/ParInfinity/Sdk/**
+tests/**
+.gitignore
+LICENSE
