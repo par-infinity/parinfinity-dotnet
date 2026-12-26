@@ -5,8 +5,7 @@ For .NET 8 or newer.
 ## Install
 
 ```bash
-git clone https://github.com/par-infinity/parinfinity-dotnet.git
-dotnet add reference parinfinity-dotnet/src/ParInfinity/ParInfinity.csproj
+dotnet add package ParInfinity
 ```
 
 ## Use
