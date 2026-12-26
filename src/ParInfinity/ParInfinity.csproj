@@ -16,7 +16,9 @@
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\ParInfinity.xml</DocumentationFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://par-infinity.com</PackageProjectUrl>
+    <PackageProjectUrl>https://par-infinity.com/developers/sdks/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/par-infinity/parinfinity-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <NoWarn>$(NoWarn);CS1584;CS1658;CS1591</NoWarn>
     <Nullable>annotations</Nullable>
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
