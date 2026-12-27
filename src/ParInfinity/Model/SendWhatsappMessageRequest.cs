@@ -124,7 +124,7 @@ namespace ParInfinity.Model
         /// <param name="filename">File name shown for a document..</param>
         /// <param name="templateId">Required for &#x60;template&#x60;..</param>
         /// <param name="headerVariable">headerVariable.</param>
-        /// <param name="bodyVariables">Values of the template text, in order, separated by commas..</param>
+        /// <param name="bodyVariables">Values of the template text, in order, separated by commas. For a template with named variables: in the order the names first appear in the text..</param>
         /// <param name="urlVariable">urlVariable.</param>
         /// <param name="interactiveId">Required for &#x60;interactive&#x60;..</param>
         /// <param name="repliedBy">Optional. A name to store with the message..</param>
@@ -259,9 +259,9 @@ namespace ParInfinity.Model
         public string HeaderVariable { get; set; }
 
         /// <summary>
-        /// Values of the template text, in order, separated by commas.
+        /// Values of the template text, in order, separated by commas. For a template with named variables: in the order the names first appear in the text.
         /// </summary>
-        /// <value>Values of the template text, in order, separated by commas.</value>
+        /// <value>Values of the template text, in order, separated by commas. For a template with named variables: in the order the names first appear in the text.</value>
         [DataMember(Name = "body_variables", EmitDefaultValue = false)]
         public string BodyVariables { get; set; }
 

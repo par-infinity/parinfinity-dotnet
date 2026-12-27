@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **Filename** | **string** | File name shown for a document. | [optional] 
 **TemplateId** | **string** | Required for &#x60;template&#x60;. | [optional] 
 **HeaderVariable** | **string** |  | [optional] 
-**BodyVariables** | **string** | Values of the template text, in order, separated by commas. | [optional] 
+**BodyVariables** | **string** | Values of the template text, in order, separated by commas. For a template with named variables: in the order the names first appear in the text. | [optional] 
 **UrlVariable** | **string** |  | [optional] 
 **InteractiveId** | **string** | Required for &#x60;interactive&#x60;. | [optional] 
 **RepliedBy** | **string** | Optional. A name to store with the message. | [optional] 
