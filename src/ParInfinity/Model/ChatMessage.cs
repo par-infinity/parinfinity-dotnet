@@ -84,10 +84,10 @@ namespace ParInfinity.Model
         /// Initializes a new instance of the <see cref="ChatMessage" /> class.
         /// </summary>
         /// <param name="role">role (required).</param>
-        /// <param name="content">Text. May be null only for an &#x60;assistant&#x60; message with &#x60;tool_calls&#x60;..</param>
+        /// <param name="content">Text, or a list of parts (text and, for some models, images). May be null only for an &#x60;assistant&#x60; message with &#x60;tool_calls&#x60;..</param>
         /// <param name="toolCalls">toolCalls.</param>
         /// <param name="toolCallId">Required for the role &#x60;tool&#x60;..</param>
-        public ChatMessage(RoleEnum role = default, string content = default, List<Dictionary<string, Object>> toolCalls = default, string toolCallId = default)
+        public ChatMessage(RoleEnum role = default, Object content = default, List<Dictionary<string, Object>> toolCalls = default, string toolCallId = default)
         {
             this.Role = role;
             this.Content = content;
@@ -96,11 +96,11 @@ namespace ParInfinity.Model
         }
 
         /// <summary>
-        /// Text. May be null only for an &#x60;assistant&#x60; message with &#x60;tool_calls&#x60;.
+        /// Text, or a list of parts (text and, for some models, images). May be null only for an &#x60;assistant&#x60; message with &#x60;tool_calls&#x60;.
         /// </summary>
-        /// <value>Text. May be null only for an &#x60;assistant&#x60; message with &#x60;tool_calls&#x60;.</value>
+        /// <value>Text, or a list of parts (text and, for some models, images). May be null only for an &#x60;assistant&#x60; message with &#x60;tool_calls&#x60;.</value>
         [DataMember(Name = "content", EmitDefaultValue = true)]
-        public string Content { get; set; }
+        public Object Content { get; set; }
 
         /// <summary>
         /// Gets or Sets ToolCalls

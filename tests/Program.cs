@@ -41,12 +41,12 @@ await Test("send, then a dead reused connection", async () =>
     Same("acba1293an", (await Send(c)).OriginationMessageId);
     await Fails<ResultUnknownException>(() => Send(c));
     var got = await Calls("reused-drop"); Same(2, got.Count);
-    Same("POST /api/v1/sms/send/ test-key parinfinity-dotnet/0.1.1", $"{got[0]["method"]} {got[0]["path"]} {got[0]["auth"]} {got[0]["agent"]}");
+    Same("POST /api/v1/sms/send/ test-key parinfinity-dotnet/0.2.0", $"{got[0]["method"]} {got[0]["path"]} {got[0]["auth"]} {got[0]["agent"]}");
     SameJson("""{"from":"12345","to":"12025550123","message":"Hi","bind_name":"b"}""", (string)got[0]["body"]);
 });
-var ops = JArray.Parse(await http.GetStringAsync(api + "/_ops")); Same(51, ops.Count);
+var ops = JArray.Parse(await http.GetStringAsync(api + "/_ops")); Same(61, ops.Count);
 var ok = Make("ok");
-var areas = new object[] { ok.Sms, ok.Account, ok.Numbers, ok.Voice, ok.Email, ok.WhatsApp, ok.Media, ok.Flow, ok.AI };
+var areas = new object[] { ok.Sms, ok.Account, ok.Numbers, ok.Voice, ok.Email, ok.WhatsApp, ok.Rcs, ok.Media, ok.Flow, ok.AI };
 string Low(string s) => s.ToLowerInvariant().Replace("_", "").Replace("-", "");
 foreach (var op in ops) await Test((string)op["id"], () =>
 {
@@ -68,7 +68,7 @@ await Test("429", async () =>
     var o = At("limited-always"); o.MaxRetries = 1;
     await Fails<ApiException>(() => Send(new("test-key", o)), 429); Same(2, (await Calls("limited-always")).Count);
     await Fails<ApiException>(() => Send(Make("limited-long")), 429); Same(1, (await Calls("limited-long")).Count);
-    await new ParInfinityClient("test-key", new() { Host = $"{api}/{run}u/limited/api/v1" }).AI.CreateTranscriptionAsync("order-1042-summary", Upload(), "your-model");
+    await new ParInfinityClient("test-key", new() { Host = $"{api}/{run}u/limited/api/v1" }).AI.CreateTranscriptionAsync(Upload(), "your-model", "order-1042-summary");
 });
 foreach (var s in new[] { "slow", "drop" }) await Test("never repeats: " + s, async () =>
 {
@@ -98,6 +98,21 @@ await Test("trunk update", async () =>
     n.InboundTrunkUpdate("t", new UpdateInboundTrunkRequest(label: "New"));
     n.InboundTrunkUpdate("t", new UpdateInboundTrunkRequest(strip: 0, prefix: ""));
     var got = await Calls("update"); SameJson("""{"label":"New"}""", (string)got[0]["body"]); SameJson("""{"strip":0,"prefix":""}""", (string)got[1]["body"]);
+});
+await Test("chat: text, images and AI errors", async () =>
+{
+    OpenAIChatRequest Chat(object content, bool? stream = null) => new(model: "m", messages: new() { new(role: ChatMessage.RoleEnum.User, content: content) }, stream: stream);
+    var ai = Make("chat").AI;
+    await ai.CreateOpenAIChatCompletionAsync(Chat("Hello"));
+    await ai.CreateOpenAIChatCompletionAsync(Chat(new List<ChatContentPart> { new(type: ChatContentPart.TypeEnum.Text, text: "What is this?"), new(type: ChatContentPart.TypeEnum.ImageUrl, imageUrl: new(url: "https://example.com/a.png")) }));
+    var got = await Calls("chat");
+    Same("Hello", (string)JObject.Parse((string)got[0]["body"]).SelectToken("messages[0].content"));
+    SameJson("""[{"type": "text", "text": "What is this?"}, {"type": "image_url", "image_url": {"url": "https://example.com/a.png"}}]""", JObject.Parse((string)got[1]["body"]).SelectToken("messages[0].content").ToString());
+    Same("This model does not exist", ParInfinityClient.Reason(await Fails<ApiException>(() => Make("ai-error").AI.CreateOpenAIChatCompletionAsync(Chat("Hello")), 404)));
+    // The README says that these do not work. When this fails, they do: change the README.
+    await Fails<ApiException>(() => Make("stream").AI.CreateOpenAIChatCompletionAsync(Chat("Hello", true)));
+    await Fails<ApiException>(() => Make("stream").AI.CreateChatCompletionAsync(new(model: "m", stream: true, messages: Chat("Hello").Messages)));
+    await Fails<ApiException>(() => Make("text").AI.CreateOpenAITranscriptionAsync(Upload(), "m", responseFormat: "text"));
 });
 await Test("recording", async () =>
 {

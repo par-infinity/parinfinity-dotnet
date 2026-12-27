@@ -27,7 +27,7 @@ using OpenAPIDateConverter = ParInfinity.Client.OpenAPIDateConverter;
 namespace ParInfinity.Model
 {
     /// <summary>
-    /// Optional model settings. No other names are accepted.
+    /// Optional model settings. They can also be given next to &#x60;model&#x60;, without &#x60;extra_args&#x60;. No other names are accepted.
     /// </summary>
     [DataContract(Name = "ChatExtraArgs")]
     public partial class ChatExtraArgs : IValidatableObject

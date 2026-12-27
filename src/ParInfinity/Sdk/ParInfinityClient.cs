@@ -61,6 +61,7 @@ namespace ParInfinity.Sdk
         public VoiceApi Voice { get; }
         public EmailApi Email { get; }
         public WhatsAppApi WhatsApp { get; }
+        public RCSApi Rcs { get; }
         public MediaApi Media { get; }
         public FlowApi Flow { get; }
         public AIApi AI { get; }
@@ -76,7 +77,7 @@ namespace ParInfinity.Sdk
 
             var network = new HttpClientHandler { AllowAutoRedirect = false };
             _http = new HttpClient(new Transport(network, key, options)) { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
-            var configuration = new Configuration { BasePath = options.Host.TrimEnd('/'), UserAgent = "parinfinity-dotnet/0.1.1", Timeout = TimeSpan.Zero };
+            var configuration = new Configuration { BasePath = options.Host.TrimEnd('/'), UserAgent = "parinfinity-dotnet/0.2.0", Timeout = TimeSpan.Zero };
             configuration.ApiKey["Authorization"] = key;
             Sms = new SMSApi(_http, configuration);
             Account = new AccountApi(_http, configuration);
@@ -84,12 +85,13 @@ namespace ParInfinity.Sdk
             Voice = new VoiceApi(_http, configuration);
             Email = new EmailApi(_http, configuration);
             WhatsApp = new WhatsAppApi(_http, configuration);
+            Rcs = new RCSApi(_http, configuration);
             Media = new MediaApi(_http, configuration);
             Flow = new FlowApi(_http, configuration);
             AI = new AIApi(_http, configuration);
             // A setting sent as null is reset by the API: leave out what was not set.
             foreach (var client in new[] { Sms.ApiClient, Account.ApiClient, Numbers.ApiClient, Voice.ApiClient, Email.ApiClient,
-                         WhatsApp.ApiClient, Media.ApiClient, Flow.ApiClient, AI.ApiClient })
+                         WhatsApp.ApiClient, Rcs.ApiClient, Media.ApiClient, Flow.ApiClient, AI.ApiClient })
                 client.SerializerSettings.NullValueHandling = NullValueHandling.Ignore;
         }
 
@@ -103,7 +105,11 @@ namespace ParInfinity.Sdk
         /// <summary>Why the API refused the request, or null. The HTTP status is e.ErrorCode; 404: no item has this ID.</summary>
         public static string Reason(ApiException e)
         {
-            try { return (string)JObject.Parse(e.ErrorContent?.ToString() ?? "").SelectToken("error.reason"); }
+            try
+            {
+                var answer = JObject.Parse(e.ErrorContent?.ToString() ?? "");
+                return (string)(answer.SelectToken("error.reason") ?? answer.SelectToken("error.message")); // AI errors have only a message
+            }
             catch (JsonException) { return null; }
         }
 

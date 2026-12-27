@@ -23,7 +23,7 @@ Console.WriteLine(sent.OriginationMessageId); // a list for messages over 159 ch
 var orders = (await client.Numbers.InboundOrdersAsync(1, 50)).Data;
 ```
 
-Make one client and keep it. Areas: `Sms`, `Account`, `Numbers`, `Voice`, `Email`, `WhatsApp`, `Media`, `Flow`, `AI`.
+Make one client and keep it. Areas: `Sms`, `Account`, `Numbers`, `Voice`, `Email`, `WhatsApp`, `Rcs`, `Media`, `Flow`, `AI`.
 
 Errors: `ApiException` (`ErrorCode`, `ParInfinityClient.Reason(e)`), `ConnectionFailedException`, `ResultUnknownException`, `InvalidSignatureException`.
 
@@ -39,6 +39,16 @@ Webhooks: `Webhooks.Verify(secret, timestampHeader, signatureHeader, rawBody)` w
 - Keep the API key on your server, never in an app or web page.
 
 `bind_name` / `bindName` is the name of your SMS account in the portal. Every method is described in [docs](docs).
+
+## AI
+
+- Do not set `stream`, and do not use the plain text format for transcriptions: the SDK reads JSON answers only. The call raises an error after the API did the work, so it can be charged. To stream, use a library made for OpenAI with the base URL `https://api.par-infinity.com/api/v1/ai/openai`.
+- An answer can take longer than the usual 30 seconds: set `Timeout` in `ClientOptions`.
+
+## Changed in 0.2.0
+
+- New: RCS messages, and the AI endpoints in the OpenAI format.
+- `CreateTranscription` and `CreateChatCompletion` take the idempotency key after the other required values, because it is optional now. **Change your calls.** `ChatMessage.Content` is an `object`: text or a list of parts.
 
 ## License
 

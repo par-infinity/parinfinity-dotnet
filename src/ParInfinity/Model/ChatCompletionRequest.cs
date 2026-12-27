@@ -43,8 +43,9 @@ namespace ParInfinity.Model
         /// <param name="model">A model enabled for your account. (required).</param>
         /// <param name="messages">The conversation so far, oldest first. (required).</param>
         /// <param name="maxOutputTokens">Most tokens the answer may have. The highest value is a limit of your account..</param>
+        /// <param name="stream">&#x60;true&#x60;: the answer comes in parts, as server-sent events. (default to false).</param>
         /// <param name="extraArgs">extraArgs.</param>
-        public ChatCompletionRequest(string model = default, List<ChatMessage> messages = default, int? maxOutputTokens = default, ChatExtraArgs extraArgs = default)
+        public ChatCompletionRequest(string model = default, List<ChatMessage> messages = default, int? maxOutputTokens = default, bool? stream = false, ChatExtraArgs extraArgs = default)
         {
             // to ensure "model" is required (not null)
             if (model == null)
@@ -59,6 +60,8 @@ namespace ParInfinity.Model
             }
             this.Messages = messages;
             this.MaxOutputTokens = maxOutputTokens;
+            // use default value if no "stream" provided
+            this.Stream = stream ?? false;
             this.ExtraArgs = extraArgs;
         }
 
@@ -90,6 +93,13 @@ namespace ParInfinity.Model
         public int? MaxOutputTokens { get; set; }
 
         /// <summary>
+        /// &#x60;true&#x60;: the answer comes in parts, as server-sent events.
+        /// </summary>
+        /// <value>&#x60;true&#x60;: the answer comes in parts, as server-sent events.</value>
+        [DataMember(Name = "stream", EmitDefaultValue = true)]
+        public bool? Stream { get; set; }
+
+        /// <summary>
         /// Gets or Sets ExtraArgs
         /// </summary>
         [DataMember(Name = "extra_args", EmitDefaultValue = false)]
@@ -106,6 +116,7 @@ namespace ParInfinity.Model
             sb.Append("  Model: ").Append(Model).Append("\n");
             sb.Append("  Messages: ").Append(Messages).Append("\n");
             sb.Append("  MaxOutputTokens: ").Append(MaxOutputTokens).Append("\n");
+            sb.Append("  Stream: ").Append(Stream).Append("\n");
             sb.Append("  ExtraArgs: ").Append(ExtraArgs).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

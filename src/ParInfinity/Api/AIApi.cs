@@ -31,25 +31,81 @@ namespace ParInfinity.Api
         /// Chat completion
         /// </summary>
         /// <remarks>
-        /// Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run. Streaming is not available: leave &#x60;stream&#x60; out. 
+        /// Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of server-sent events: &#x60;data:&#x60; with a part of the answer, at the end &#x60;event: settlement&#x60; and &#x60;data: [DONE]&#x60;; &#x60;event: error&#x60; if it fails.  For a library made for OpenAI, use **Chat completion (OpenAI format)**. 
         /// </remarks>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="chatCompletionRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <returns>AIRequest</returns>
-        AIRequest CreateChatCompletion(string idempotencyKey, ChatCompletionRequest chatCompletionRequest);
+        AIRequest CreateChatCompletion(ChatCompletionRequest chatCompletionRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Chat completion
         /// </summary>
         /// <remarks>
-        /// Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run. Streaming is not available: leave &#x60;stream&#x60; out. 
+        /// Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of server-sent events: &#x60;data:&#x60; with a part of the answer, at the end &#x60;event: settlement&#x60; and &#x60;data: [DONE]&#x60;; &#x60;event: error&#x60; if it fails.  For a library made for OpenAI, use **Chat completion (OpenAI format)**. 
         /// </remarks>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="chatCompletionRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <returns>ApiResponse of AIRequest</returns>
-        ApiResponse<AIRequest> CreateChatCompletionWithHttpInfo(string idempotencyKey, ChatCompletionRequest chatCompletionRequest);
+        ApiResponse<AIRequest> CreateChatCompletionWithHttpInfo(ChatCompletionRequest chatCompletionRequest, string? idempotencyKey = default);
+        /// <summary>
+        /// Chat completion (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// The same service as **Chat completion**, with the request and answer of OpenAI, so that libraries and tools made for OpenAI work: set the base URL to &#x60;https://api.par-infinity.com/api/v1/ai/openai&#x60; and use your API key.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of &#x60;data:&#x60; events with &#x60;chat.completion.chunk&#x60; objects, then &#x60;data: [DONE]&#x60;. Tools are never run by us: the answer has the tool call for you to run. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="openAIChatRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <returns>OpenAIChatResponse</returns>
+        OpenAIChatResponse CreateOpenAIChatCompletion(OpenAIChatRequest openAIChatRequest, string? idempotencyKey = default);
+
+        /// <summary>
+        /// Chat completion (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// The same service as **Chat completion**, with the request and answer of OpenAI, so that libraries and tools made for OpenAI work: set the base URL to &#x60;https://api.par-infinity.com/api/v1/ai/openai&#x60; and use your API key.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of &#x60;data:&#x60; events with &#x60;chat.completion.chunk&#x60; objects, then &#x60;data: [DONE]&#x60;. Tools are never run by us: the answer has the tool call for you to run. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="openAIChatRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <returns>ApiResponse of OpenAIChatResponse</returns>
+        ApiResponse<OpenAIChatResponse> CreateOpenAIChatCompletionWithHttpInfo(OpenAIChatRequest openAIChatRequest, string? idempotencyKey = default);
+        /// <summary>
+        /// Transcribe audio (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// Turn an audio file into text; the answer has the text. For long files, **Transcribe audio** can work in the background. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="file">The audio file. Size and length are limited by your account.</param>
+        /// <param name="model"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <param name="prompt"> (optional)</param>
+        /// <param name="temperature"> (optional)</param>
+        /// <param name="responseFormat"> (optional, default to json)</param>
+        /// <returns>OpenAITranscription</returns>
+        OpenAITranscription CreateOpenAITranscription(FileParameter file, string model, string? idempotencyKey = default, string? language = default, string? prompt = default, decimal? temperature = default, string? responseFormat = default);
+
+        /// <summary>
+        /// Transcribe audio (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// Turn an audio file into text; the answer has the text. For long files, **Transcribe audio** can work in the background. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="file">The audio file. Size and length are limited by your account.</param>
+        /// <param name="model"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <param name="prompt"> (optional)</param>
+        /// <param name="temperature"> (optional)</param>
+        /// <param name="responseFormat"> (optional, default to json)</param>
+        /// <returns>ApiResponse of OpenAITranscription</returns>
+        ApiResponse<OpenAITranscription> CreateOpenAITranscriptionWithHttpInfo(FileParameter file, string model, string? idempotencyKey = default, string? language = default, string? prompt = default, decimal? temperature = default, string? responseFormat = default);
         /// <summary>
         /// Transcribe audio
         /// </summary>
@@ -57,13 +113,13 @@ namespace ParInfinity.Api
         /// Turn an audio file into text. By default the file is queued and the answer is &#x60;202&#x60;: ask for the result with **Get an AI request**. With &#x60;async&#x60; &#x3D; &#x60;false&#x60; the answer has the result. 
         /// </remarks>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="file">The audio file. Size and length are limited by your account.</param>
         /// <param name="model">A model enabled for your account.</param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <param name="extraArgs">Optional JSON text with &#x60;language&#x60;, &#x60;prompt&#x60; or &#x60;temperature&#x60;. (optional)</param>
         /// <param name="async">&#x60;false&#x60;: wait for the result. (optional, default to true)</param>
         /// <returns>AIRequest</returns>
-        AIRequest CreateTranscription(string idempotencyKey, FileParameter file, string model, string? extraArgs = default, string? async = default);
+        AIRequest CreateTranscription(FileParameter file, string model, string? idempotencyKey = default, string? extraArgs = default, string? async = default);
 
         /// <summary>
         /// Transcribe audio
@@ -72,13 +128,34 @@ namespace ParInfinity.Api
         /// Turn an audio file into text. By default the file is queued and the answer is &#x60;202&#x60;: ask for the result with **Get an AI request**. With &#x60;async&#x60; &#x3D; &#x60;false&#x60; the answer has the result. 
         /// </remarks>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="file">The audio file. Size and length are limited by your account.</param>
         /// <param name="model">A model enabled for your account.</param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <param name="extraArgs">Optional JSON text with &#x60;language&#x60;, &#x60;prompt&#x60; or &#x60;temperature&#x60;. (optional)</param>
         /// <param name="async">&#x60;false&#x60;: wait for the result. (optional, default to true)</param>
         /// <returns>ApiResponse of AIRequest</returns>
-        ApiResponse<AIRequest> CreateTranscriptionWithHttpInfo(string idempotencyKey, FileParameter file, string model, string? extraArgs = default, string? async = default);
+        ApiResponse<AIRequest> CreateTranscriptionWithHttpInfo(FileParameter file, string model, string? idempotencyKey = default, string? extraArgs = default, string? async = default);
+        /// <summary>
+        /// Get a model (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// One model your account can use. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="modelId"></param>
+        /// <returns>AIModel</returns>
+        AIModel GetAIModel(string modelId);
+
+        /// <summary>
+        /// Get a model (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// One model your account can use. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="modelId"></param>
+        /// <returns>ApiResponse of AIModel</returns>
+        ApiResponse<AIModel> GetAIModelWithHttpInfo(string modelId);
         /// <summary>
         /// Get an AI request
         /// </summary>
@@ -100,6 +177,25 @@ namespace ParInfinity.Api
         /// <param name="requestId">&#x60;request_id&#x60; from the answer of the request</param>
         /// <returns>ApiResponse of AIRequest</returns>
         ApiResponse<AIRequest> GetAIRequestWithHttpInfo(string requestId);
+        /// <summary>
+        /// List models (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// The models your account can use now. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>AIModelList</returns>
+        AIModelList ListAIModels();
+
+        /// <summary>
+        /// List models (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// The models your account can use now. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of AIModelList</returns>
+        ApiResponse<AIModelList> ListAIModelsWithHttpInfo();
         #endregion Synchronous Operations
     }
 
@@ -113,27 +209,87 @@ namespace ParInfinity.Api
         /// Chat completion
         /// </summary>
         /// <remarks>
-        /// Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run. Streaming is not available: leave &#x60;stream&#x60; out. 
+        /// Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of server-sent events: &#x60;data:&#x60; with a part of the answer, at the end &#x60;event: settlement&#x60; and &#x60;data: [DONE]&#x60;; &#x60;event: error&#x60; if it fails.  For a library made for OpenAI, use **Chat completion (OpenAI format)**. 
         /// </remarks>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="chatCompletionRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AIRequest</returns>
-        System.Threading.Tasks.Task<AIRequest> CreateChatCompletionAsync(string idempotencyKey, ChatCompletionRequest chatCompletionRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AIRequest> CreateChatCompletionAsync(ChatCompletionRequest chatCompletionRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Chat completion
         /// </summary>
         /// <remarks>
-        /// Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run. Streaming is not available: leave &#x60;stream&#x60; out. 
+        /// Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of server-sent events: &#x60;data:&#x60; with a part of the answer, at the end &#x60;event: settlement&#x60; and &#x60;data: [DONE]&#x60;; &#x60;event: error&#x60; if it fails.  For a library made for OpenAI, use **Chat completion (OpenAI format)**. 
         /// </remarks>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="chatCompletionRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AIRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AIRequest>> CreateChatCompletionWithHttpInfoAsync(string idempotencyKey, ChatCompletionRequest chatCompletionRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AIRequest>> CreateChatCompletionWithHttpInfoAsync(ChatCompletionRequest chatCompletionRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Chat completion (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// The same service as **Chat completion**, with the request and answer of OpenAI, so that libraries and tools made for OpenAI work: set the base URL to &#x60;https://api.par-infinity.com/api/v1/ai/openai&#x60; and use your API key.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of &#x60;data:&#x60; events with &#x60;chat.completion.chunk&#x60; objects, then &#x60;data: [DONE]&#x60;. Tools are never run by us: the answer has the tool call for you to run. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="openAIChatRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OpenAIChatResponse</returns>
+        System.Threading.Tasks.Task<OpenAIChatResponse> CreateOpenAIChatCompletionAsync(OpenAIChatRequest openAIChatRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Chat completion (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// The same service as **Chat completion**, with the request and answer of OpenAI, so that libraries and tools made for OpenAI work: set the base URL to &#x60;https://api.par-infinity.com/api/v1/ai/openai&#x60; and use your API key.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of &#x60;data:&#x60; events with &#x60;chat.completion.chunk&#x60; objects, then &#x60;data: [DONE]&#x60;. Tools are never run by us: the answer has the tool call for you to run. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="openAIChatRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OpenAIChatResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<OpenAIChatResponse>> CreateOpenAIChatCompletionWithHttpInfoAsync(OpenAIChatRequest openAIChatRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Transcribe audio (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// Turn an audio file into text; the answer has the text. For long files, **Transcribe audio** can work in the background. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="file">The audio file. Size and length are limited by your account.</param>
+        /// <param name="model"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <param name="prompt"> (optional)</param>
+        /// <param name="temperature"> (optional)</param>
+        /// <param name="responseFormat"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OpenAITranscription</returns>
+        System.Threading.Tasks.Task<OpenAITranscription> CreateOpenAITranscriptionAsync(FileParameter file, string model, string? idempotencyKey = default, string? language = default, string? prompt = default, decimal? temperature = default, string? responseFormat = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Transcribe audio (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// Turn an audio file into text; the answer has the text. For long files, **Transcribe audio** can work in the background. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="file">The audio file. Size and length are limited by your account.</param>
+        /// <param name="model"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <param name="prompt"> (optional)</param>
+        /// <param name="temperature"> (optional)</param>
+        /// <param name="responseFormat"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OpenAITranscription)</returns>
+        System.Threading.Tasks.Task<ApiResponse<OpenAITranscription>> CreateOpenAITranscriptionWithHttpInfoAsync(FileParameter file, string model, string? idempotencyKey = default, string? language = default, string? prompt = default, decimal? temperature = default, string? responseFormat = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Transcribe audio
         /// </summary>
@@ -141,14 +297,14 @@ namespace ParInfinity.Api
         /// Turn an audio file into text. By default the file is queued and the answer is &#x60;202&#x60;: ask for the result with **Get an AI request**. With &#x60;async&#x60; &#x3D; &#x60;false&#x60; the answer has the result. 
         /// </remarks>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="file">The audio file. Size and length are limited by your account.</param>
         /// <param name="model">A model enabled for your account.</param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <param name="extraArgs">Optional JSON text with &#x60;language&#x60;, &#x60;prompt&#x60; or &#x60;temperature&#x60;. (optional)</param>
         /// <param name="async">&#x60;false&#x60;: wait for the result. (optional, default to true)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AIRequest</returns>
-        System.Threading.Tasks.Task<AIRequest> CreateTranscriptionAsync(string idempotencyKey, FileParameter file, string model, string? extraArgs = default, string? async = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AIRequest> CreateTranscriptionAsync(FileParameter file, string model, string? idempotencyKey = default, string? extraArgs = default, string? async = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Transcribe audio
@@ -157,14 +313,37 @@ namespace ParInfinity.Api
         /// Turn an audio file into text. By default the file is queued and the answer is &#x60;202&#x60;: ask for the result with **Get an AI request**. With &#x60;async&#x60; &#x3D; &#x60;false&#x60; the answer has the result. 
         /// </remarks>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="file">The audio file. Size and length are limited by your account.</param>
         /// <param name="model">A model enabled for your account.</param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <param name="extraArgs">Optional JSON text with &#x60;language&#x60;, &#x60;prompt&#x60; or &#x60;temperature&#x60;. (optional)</param>
         /// <param name="async">&#x60;false&#x60;: wait for the result. (optional, default to true)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AIRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AIRequest>> CreateTranscriptionWithHttpInfoAsync(string idempotencyKey, FileParameter file, string model, string? extraArgs = default, string? async = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AIRequest>> CreateTranscriptionWithHttpInfoAsync(FileParameter file, string model, string? idempotencyKey = default, string? extraArgs = default, string? async = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get a model (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// One model your account can use. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="modelId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AIModel</returns>
+        System.Threading.Tasks.Task<AIModel> GetAIModelAsync(string modelId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get a model (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// One model your account can use. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="modelId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AIModel)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AIModel>> GetAIModelWithHttpInfoAsync(string modelId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get an AI request
         /// </summary>
@@ -188,6 +367,27 @@ namespace ParInfinity.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AIRequest)</returns>
         System.Threading.Tasks.Task<ApiResponse<AIRequest>> GetAIRequestWithHttpInfoAsync(string requestId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List models (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// The models your account can use now. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AIModelList</returns>
+        System.Threading.Tasks.Task<AIModelList> ListAIModelsAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List models (OpenAI format)
+        /// </summary>
+        /// <remarks>
+        /// The models your account can use now. 
+        /// </remarks>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AIModelList)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AIModelList>> ListAIModelsWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -402,31 +602,27 @@ namespace ParInfinity.Api
         }
 
         /// <summary>
-        /// Chat completion Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run. Streaming is not available: leave &#x60;stream&#x60; out. 
+        /// Chat completion Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of server-sent events: &#x60;data:&#x60; with a part of the answer, at the end &#x60;event: settlement&#x60; and &#x60;data: [DONE]&#x60;; &#x60;event: error&#x60; if it fails.  For a library made for OpenAI, use **Chat completion (OpenAI format)**. 
         /// </summary>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="chatCompletionRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <returns>AIRequest</returns>
-        public AIRequest CreateChatCompletion(string idempotencyKey, ChatCompletionRequest chatCompletionRequest)
+        public AIRequest CreateChatCompletion(ChatCompletionRequest chatCompletionRequest, string? idempotencyKey = default)
         {
-            ParInfinity.Client.ApiResponse<AIRequest> localVarResponse = CreateChatCompletionWithHttpInfo(idempotencyKey, chatCompletionRequest);
+            ParInfinity.Client.ApiResponse<AIRequest> localVarResponse = CreateChatCompletionWithHttpInfo(chatCompletionRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Chat completion Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run. Streaming is not available: leave &#x60;stream&#x60; out. 
+        /// Chat completion Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of server-sent events: &#x60;data:&#x60; with a part of the answer, at the end &#x60;event: settlement&#x60; and &#x60;data: [DONE]&#x60;; &#x60;event: error&#x60; if it fails.  For a library made for OpenAI, use **Chat completion (OpenAI format)**. 
         /// </summary>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="chatCompletionRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <returns>ApiResponse of AIRequest</returns>
-        public ParInfinity.Client.ApiResponse<AIRequest> CreateChatCompletionWithHttpInfo(string idempotencyKey, ChatCompletionRequest chatCompletionRequest)
+        public ParInfinity.Client.ApiResponse<AIRequest> CreateChatCompletionWithHttpInfo(ChatCompletionRequest chatCompletionRequest, string? idempotencyKey = default)
         {
-            // verify the required parameter 'idempotencyKey' is set
-            if (idempotencyKey == null)
-                throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'idempotencyKey' when calling AIApi->CreateChatCompletion");
-
             // verify the required parameter 'chatCompletionRequest' is set
             if (chatCompletionRequest == null)
                 throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'chatCompletionRequest' when calling AIApi->CreateChatCompletion");
@@ -448,7 +644,10 @@ namespace ParInfinity.Api
             var localVarAccept = ParInfinity.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", ParInfinity.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", ParInfinity.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = chatCompletionRequest;
 
             // authentication (ApiKeyAuth) required
@@ -470,33 +669,29 @@ namespace ParInfinity.Api
         }
 
         /// <summary>
-        /// Chat completion Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run. Streaming is not available: leave &#x60;stream&#x60; out. 
+        /// Chat completion Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of server-sent events: &#x60;data:&#x60; with a part of the answer, at the end &#x60;event: settlement&#x60; and &#x60;data: [DONE]&#x60;; &#x60;event: error&#x60; if it fails.  For a library made for OpenAI, use **Chat completion (OpenAI format)**. 
         /// </summary>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="chatCompletionRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AIRequest</returns>
-        public async System.Threading.Tasks.Task<AIRequest> CreateChatCompletionAsync(string idempotencyKey, ChatCompletionRequest chatCompletionRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AIRequest> CreateChatCompletionAsync(ChatCompletionRequest chatCompletionRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            ParInfinity.Client.ApiResponse<AIRequest> localVarResponse = await CreateChatCompletionWithHttpInfoAsync(idempotencyKey, chatCompletionRequest, cancellationToken).ConfigureAwait(false);
+            ParInfinity.Client.ApiResponse<AIRequest> localVarResponse = await CreateChatCompletionWithHttpInfoAsync(chatCompletionRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Chat completion Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run. Streaming is not available: leave &#x60;stream&#x60; out. 
+        /// Chat completion Send a conversation to a model and get its answer. The answer is in &#x60;result&#x60;.  Tools are never run by us: when the model wants one, &#x60;result&#x60; has the tool call for you to run.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of server-sent events: &#x60;data:&#x60; with a part of the answer, at the end &#x60;event: settlement&#x60; and &#x60;data: [DONE]&#x60;; &#x60;event: error&#x60; if it fails.  For a library made for OpenAI, use **Chat completion (OpenAI format)**. 
         /// </summary>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="chatCompletionRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AIRequest)</returns>
-        public async System.Threading.Tasks.Task<ParInfinity.Client.ApiResponse<AIRequest>> CreateChatCompletionWithHttpInfoAsync(string idempotencyKey, ChatCompletionRequest chatCompletionRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<ParInfinity.Client.ApiResponse<AIRequest>> CreateChatCompletionWithHttpInfoAsync(ChatCompletionRequest chatCompletionRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'idempotencyKey' is set
-            if (idempotencyKey == null)
-                throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'idempotencyKey' when calling AIApi->CreateChatCompletion");
-
             // verify the required parameter 'chatCompletionRequest' is set
             if (chatCompletionRequest == null)
                 throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'chatCompletionRequest' when calling AIApi->CreateChatCompletion");
@@ -520,7 +715,10 @@ namespace ParInfinity.Api
             var localVarAccept = ParInfinity.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", ParInfinity.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", ParInfinity.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = chatCompletionRequest;
 
             // authentication (ApiKeyAuth) required
@@ -543,18 +741,362 @@ namespace ParInfinity.Api
         }
 
         /// <summary>
+        /// Chat completion (OpenAI format) The same service as **Chat completion**, with the request and answer of OpenAI, so that libraries and tools made for OpenAI work: set the base URL to &#x60;https://api.par-infinity.com/api/v1/ai/openai&#x60; and use your API key.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of &#x60;data:&#x60; events with &#x60;chat.completion.chunk&#x60; objects, then &#x60;data: [DONE]&#x60;. Tools are never run by us: the answer has the tool call for you to run. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="openAIChatRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <returns>OpenAIChatResponse</returns>
+        public OpenAIChatResponse CreateOpenAIChatCompletion(OpenAIChatRequest openAIChatRequest, string? idempotencyKey = default)
+        {
+            ParInfinity.Client.ApiResponse<OpenAIChatResponse> localVarResponse = CreateOpenAIChatCompletionWithHttpInfo(openAIChatRequest, idempotencyKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Chat completion (OpenAI format) The same service as **Chat completion**, with the request and answer of OpenAI, so that libraries and tools made for OpenAI work: set the base URL to &#x60;https://api.par-infinity.com/api/v1/ai/openai&#x60; and use your API key.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of &#x60;data:&#x60; events with &#x60;chat.completion.chunk&#x60; objects, then &#x60;data: [DONE]&#x60;. Tools are never run by us: the answer has the tool call for you to run. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="openAIChatRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <returns>ApiResponse of OpenAIChatResponse</returns>
+        public ParInfinity.Client.ApiResponse<OpenAIChatResponse> CreateOpenAIChatCompletionWithHttpInfo(OpenAIChatRequest openAIChatRequest, string? idempotencyKey = default)
+        {
+            // verify the required parameter 'openAIChatRequest' is set
+            if (openAIChatRequest == null)
+                throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'openAIChatRequest' when calling AIApi->CreateOpenAIChatCompletion");
+
+            ParInfinity.Client.RequestOptions localVarRequestOptions = new ParInfinity.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "text/event-stream"
+            };
+
+            var localVarContentType = ParInfinity.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ParInfinity.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", ParInfinity.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = openAIChatRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OpenAIChatResponse>("/ai/openai/chat/completions/", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateOpenAIChatCompletion", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Chat completion (OpenAI format) The same service as **Chat completion**, with the request and answer of OpenAI, so that libraries and tools made for OpenAI work: set the base URL to &#x60;https://api.par-infinity.com/api/v1/ai/openai&#x60; and use your API key.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of &#x60;data:&#x60; events with &#x60;chat.completion.chunk&#x60; objects, then &#x60;data: [DONE]&#x60;. Tools are never run by us: the answer has the tool call for you to run. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="openAIChatRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OpenAIChatResponse</returns>
+        public async System.Threading.Tasks.Task<OpenAIChatResponse> CreateOpenAIChatCompletionAsync(OpenAIChatRequest openAIChatRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            ParInfinity.Client.ApiResponse<OpenAIChatResponse> localVarResponse = await CreateOpenAIChatCompletionWithHttpInfoAsync(openAIChatRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Chat completion (OpenAI format) The same service as **Chat completion**, with the request and answer of OpenAI, so that libraries and tools made for OpenAI work: set the base URL to &#x60;https://api.par-infinity.com/api/v1/ai/openai&#x60; and use your API key.  With &#x60;stream&#x60; &#x3D; &#x60;true&#x60; the answer is a list of &#x60;data:&#x60; events with &#x60;chat.completion.chunk&#x60; objects, then &#x60;data: [DONE]&#x60;. Tools are never run by us: the answer has the tool call for you to run. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="openAIChatRequest"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OpenAIChatResponse)</returns>
+        public async System.Threading.Tasks.Task<ParInfinity.Client.ApiResponse<OpenAIChatResponse>> CreateOpenAIChatCompletionWithHttpInfoAsync(OpenAIChatRequest openAIChatRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'openAIChatRequest' is set
+            if (openAIChatRequest == null)
+                throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'openAIChatRequest' when calling AIApi->CreateOpenAIChatCompletion");
+
+
+            ParInfinity.Client.RequestOptions localVarRequestOptions = new ParInfinity.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "text/event-stream"
+            };
+
+
+            var localVarContentType = ParInfinity.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ParInfinity.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", ParInfinity.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = openAIChatRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OpenAIChatResponse>("/ai/openai/chat/completions/", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateOpenAIChatCompletion", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Transcribe audio (OpenAI format) Turn an audio file into text; the answer has the text. For long files, **Transcribe audio** can work in the background. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="file">The audio file. Size and length are limited by your account.</param>
+        /// <param name="model"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <param name="prompt"> (optional)</param>
+        /// <param name="temperature"> (optional)</param>
+        /// <param name="responseFormat"> (optional, default to json)</param>
+        /// <returns>OpenAITranscription</returns>
+        public OpenAITranscription CreateOpenAITranscription(FileParameter file, string model, string? idempotencyKey = default, string? language = default, string? prompt = default, decimal? temperature = default, string? responseFormat = default)
+        {
+            ParInfinity.Client.ApiResponse<OpenAITranscription> localVarResponse = CreateOpenAITranscriptionWithHttpInfo(file, model, idempotencyKey, language, prompt, temperature, responseFormat);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Transcribe audio (OpenAI format) Turn an audio file into text; the answer has the text. For long files, **Transcribe audio** can work in the background. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="file">The audio file. Size and length are limited by your account.</param>
+        /// <param name="model"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <param name="prompt"> (optional)</param>
+        /// <param name="temperature"> (optional)</param>
+        /// <param name="responseFormat"> (optional, default to json)</param>
+        /// <returns>ApiResponse of OpenAITranscription</returns>
+        public ParInfinity.Client.ApiResponse<OpenAITranscription> CreateOpenAITranscriptionWithHttpInfo(FileParameter file, string model, string? idempotencyKey = default, string? language = default, string? prompt = default, decimal? temperature = default, string? responseFormat = default)
+        {
+            // verify the required parameter 'file' is set
+            if (file == null)
+                throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'file' when calling AIApi->CreateOpenAITranscription");
+
+            // verify the required parameter 'model' is set
+            if (model == null)
+                throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'model' when calling AIApi->CreateOpenAITranscription");
+
+            ParInfinity.Client.RequestOptions localVarRequestOptions = new ParInfinity.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "multipart/form-data"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "text/plain"
+            };
+
+            var localVarContentType = ParInfinity.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ParInfinity.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", ParInfinity.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.FileParameters.Add("file", file);
+            localVarRequestOptions.FormParameters.Add("model", ParInfinity.Client.ClientUtils.ParameterToString(model)); // form parameter
+            if (language != null)
+            {
+                localVarRequestOptions.FormParameters.Add("language", ParInfinity.Client.ClientUtils.ParameterToString(language)); // form parameter
+            }
+            if (prompt != null)
+            {
+                localVarRequestOptions.FormParameters.Add("prompt", ParInfinity.Client.ClientUtils.ParameterToString(prompt)); // form parameter
+            }
+            if (temperature != null)
+            {
+                localVarRequestOptions.FormParameters.Add("temperature", ParInfinity.Client.ClientUtils.ParameterToString(temperature)); // form parameter
+            }
+            if (responseFormat != null)
+            {
+                localVarRequestOptions.FormParameters.Add("response_format", ParInfinity.Client.ClientUtils.ParameterToString(responseFormat)); // form parameter
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OpenAITranscription>("/ai/openai/audio/transcriptions/", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateOpenAITranscription", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Transcribe audio (OpenAI format) Turn an audio file into text; the answer has the text. For long files, **Transcribe audio** can work in the background. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="file">The audio file. Size and length are limited by your account.</param>
+        /// <param name="model"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <param name="prompt"> (optional)</param>
+        /// <param name="temperature"> (optional)</param>
+        /// <param name="responseFormat"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OpenAITranscription</returns>
+        public async System.Threading.Tasks.Task<OpenAITranscription> CreateOpenAITranscriptionAsync(FileParameter file, string model, string? idempotencyKey = default, string? language = default, string? prompt = default, decimal? temperature = default, string? responseFormat = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            ParInfinity.Client.ApiResponse<OpenAITranscription> localVarResponse = await CreateOpenAITranscriptionWithHttpInfoAsync(file, model, idempotencyKey, language, prompt, temperature, responseFormat, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Transcribe audio (OpenAI format) Turn an audio file into text; the answer has the text. For long files, **Transcribe audio** can work in the background. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="file">The audio file. Size and length are limited by your account.</param>
+        /// <param name="model"></param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <param name="prompt"> (optional)</param>
+        /// <param name="temperature"> (optional)</param>
+        /// <param name="responseFormat"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OpenAITranscription)</returns>
+        public async System.Threading.Tasks.Task<ParInfinity.Client.ApiResponse<OpenAITranscription>> CreateOpenAITranscriptionWithHttpInfoAsync(FileParameter file, string model, string? idempotencyKey = default, string? language = default, string? prompt = default, decimal? temperature = default, string? responseFormat = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'file' is set
+            if (file == null)
+                throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'file' when calling AIApi->CreateOpenAITranscription");
+
+            // verify the required parameter 'model' is set
+            if (model == null)
+                throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'model' when calling AIApi->CreateOpenAITranscription");
+
+
+            ParInfinity.Client.RequestOptions localVarRequestOptions = new ParInfinity.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "multipart/form-data"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "text/plain"
+            };
+
+
+            var localVarContentType = ParInfinity.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ParInfinity.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", ParInfinity.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.FileParameters.Add("file", file);
+            localVarRequestOptions.FormParameters.Add("model", ParInfinity.Client.ClientUtils.ParameterToString(model)); // form parameter
+            if (language != null)
+            {
+                localVarRequestOptions.FormParameters.Add("language", ParInfinity.Client.ClientUtils.ParameterToString(language)); // form parameter
+            }
+            if (prompt != null)
+            {
+                localVarRequestOptions.FormParameters.Add("prompt", ParInfinity.Client.ClientUtils.ParameterToString(prompt)); // form parameter
+            }
+            if (temperature != null)
+            {
+                localVarRequestOptions.FormParameters.Add("temperature", ParInfinity.Client.ClientUtils.ParameterToString(temperature)); // form parameter
+            }
+            if (responseFormat != null)
+            {
+                localVarRequestOptions.FormParameters.Add("response_format", ParInfinity.Client.ClientUtils.ParameterToString(responseFormat)); // form parameter
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OpenAITranscription>("/ai/openai/audio/transcriptions/", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateOpenAITranscription", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Transcribe audio Turn an audio file into text. By default the file is queued and the answer is &#x60;202&#x60;: ask for the result with **Get an AI request**. With &#x60;async&#x60; &#x3D; &#x60;false&#x60; the answer has the result. 
         /// </summary>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="file">The audio file. Size and length are limited by your account.</param>
         /// <param name="model">A model enabled for your account.</param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <param name="extraArgs">Optional JSON text with &#x60;language&#x60;, &#x60;prompt&#x60; or &#x60;temperature&#x60;. (optional)</param>
         /// <param name="async">&#x60;false&#x60;: wait for the result. (optional, default to true)</param>
         /// <returns>AIRequest</returns>
-        public AIRequest CreateTranscription(string idempotencyKey, FileParameter file, string model, string? extraArgs = default, string? async = default)
+        public AIRequest CreateTranscription(FileParameter file, string model, string? idempotencyKey = default, string? extraArgs = default, string? async = default)
         {
-            ParInfinity.Client.ApiResponse<AIRequest> localVarResponse = CreateTranscriptionWithHttpInfo(idempotencyKey, file, model, extraArgs, async);
+            ParInfinity.Client.ApiResponse<AIRequest> localVarResponse = CreateTranscriptionWithHttpInfo(file, model, idempotencyKey, extraArgs, async);
             return localVarResponse.Data;
         }
 
@@ -562,18 +1104,14 @@ namespace ParInfinity.Api
         /// Transcribe audio Turn an audio file into text. By default the file is queued and the answer is &#x60;202&#x60;: ask for the result with **Get an AI request**. With &#x60;async&#x60; &#x3D; &#x60;false&#x60; the answer has the result. 
         /// </summary>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="file">The audio file. Size and length are limited by your account.</param>
         /// <param name="model">A model enabled for your account.</param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <param name="extraArgs">Optional JSON text with &#x60;language&#x60;, &#x60;prompt&#x60; or &#x60;temperature&#x60;. (optional)</param>
         /// <param name="async">&#x60;false&#x60;: wait for the result. (optional, default to true)</param>
         /// <returns>ApiResponse of AIRequest</returns>
-        public ParInfinity.Client.ApiResponse<AIRequest> CreateTranscriptionWithHttpInfo(string idempotencyKey, FileParameter file, string model, string? extraArgs = default, string? async = default)
+        public ParInfinity.Client.ApiResponse<AIRequest> CreateTranscriptionWithHttpInfo(FileParameter file, string model, string? idempotencyKey = default, string? extraArgs = default, string? async = default)
         {
-            // verify the required parameter 'idempotencyKey' is set
-            if (idempotencyKey == null)
-                throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'idempotencyKey' when calling AIApi->CreateTranscription");
-
             // verify the required parameter 'file' is set
             if (file == null)
                 throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'file' when calling AIApi->CreateTranscription");
@@ -599,7 +1137,10 @@ namespace ParInfinity.Api
             var localVarAccept = ParInfinity.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", ParInfinity.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", ParInfinity.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.FileParameters.Add("file", file);
             localVarRequestOptions.FormParameters.Add("model", ParInfinity.Client.ClientUtils.ParameterToString(model)); // form parameter
             if (extraArgs != null)
@@ -633,16 +1174,16 @@ namespace ParInfinity.Api
         /// Transcribe audio Turn an audio file into text. By default the file is queued and the answer is &#x60;202&#x60;: ask for the result with **Get an AI request**. With &#x60;async&#x60; &#x3D; &#x60;false&#x60; the answer has the result. 
         /// </summary>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="file">The audio file. Size and length are limited by your account.</param>
         /// <param name="model">A model enabled for your account.</param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <param name="extraArgs">Optional JSON text with &#x60;language&#x60;, &#x60;prompt&#x60; or &#x60;temperature&#x60;. (optional)</param>
         /// <param name="async">&#x60;false&#x60;: wait for the result. (optional, default to true)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AIRequest</returns>
-        public async System.Threading.Tasks.Task<AIRequest> CreateTranscriptionAsync(string idempotencyKey, FileParameter file, string model, string? extraArgs = default, string? async = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AIRequest> CreateTranscriptionAsync(FileParameter file, string model, string? idempotencyKey = default, string? extraArgs = default, string? async = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            ParInfinity.Client.ApiResponse<AIRequest> localVarResponse = await CreateTranscriptionWithHttpInfoAsync(idempotencyKey, file, model, extraArgs, async, cancellationToken).ConfigureAwait(false);
+            ParInfinity.Client.ApiResponse<AIRequest> localVarResponse = await CreateTranscriptionWithHttpInfoAsync(file, model, idempotencyKey, extraArgs, async, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -650,19 +1191,15 @@ namespace ParInfinity.Api
         /// Transcribe audio Turn an audio file into text. By default the file is queued and the answer is &#x60;202&#x60;: ask for the result with **Get an AI request**. With &#x60;async&#x60; &#x3D; &#x60;false&#x60; the answer has the result. 
         /// </summary>
         /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">8 to 128 characters, different for each new request.</param>
         /// <param name="file">The audio file. Size and length are limited by your account.</param>
         /// <param name="model">A model enabled for your account.</param>
+        /// <param name="idempotencyKey">Optional, 8 to 128 characters, different for each new request. A repeat with the same key gets the first answer and is charged once. (optional)</param>
         /// <param name="extraArgs">Optional JSON text with &#x60;language&#x60;, &#x60;prompt&#x60; or &#x60;temperature&#x60;. (optional)</param>
         /// <param name="async">&#x60;false&#x60;: wait for the result. (optional, default to true)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AIRequest)</returns>
-        public async System.Threading.Tasks.Task<ParInfinity.Client.ApiResponse<AIRequest>> CreateTranscriptionWithHttpInfoAsync(string idempotencyKey, FileParameter file, string model, string? extraArgs = default, string? async = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<ParInfinity.Client.ApiResponse<AIRequest>> CreateTranscriptionWithHttpInfoAsync(FileParameter file, string model, string? idempotencyKey = default, string? extraArgs = default, string? async = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'idempotencyKey' is set
-            if (idempotencyKey == null)
-                throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'idempotencyKey' when calling AIApi->CreateTranscription");
-
             // verify the required parameter 'file' is set
             if (file == null)
                 throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'file' when calling AIApi->CreateTranscription");
@@ -690,7 +1227,10 @@ namespace ParInfinity.Api
             var localVarAccept = ParInfinity.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", ParInfinity.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", ParInfinity.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.FileParameters.Add("file", file);
             localVarRequestOptions.FormParameters.Add("model", ParInfinity.Client.ClientUtils.ParameterToString(model)); // form parameter
             if (extraArgs != null)
@@ -715,6 +1255,131 @@ namespace ParInfinity.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CreateTranscription", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get a model (OpenAI format) One model your account can use. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="modelId"></param>
+        /// <returns>AIModel</returns>
+        public AIModel GetAIModel(string modelId)
+        {
+            ParInfinity.Client.ApiResponse<AIModel> localVarResponse = GetAIModelWithHttpInfo(modelId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a model (OpenAI format) One model your account can use. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="modelId"></param>
+        /// <returns>ApiResponse of AIModel</returns>
+        public ParInfinity.Client.ApiResponse<AIModel> GetAIModelWithHttpInfo(string modelId)
+        {
+            // verify the required parameter 'modelId' is set
+            if (modelId == null)
+                throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'modelId' when calling AIApi->GetAIModel");
+
+            ParInfinity.Client.RequestOptions localVarRequestOptions = new ParInfinity.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = ParInfinity.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ParInfinity.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("model_id", ParInfinity.Client.ClientUtils.ParameterToString(modelId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<AIModel>("/ai/openai/models/{model_id}/", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetAIModel", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get a model (OpenAI format) One model your account can use. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="modelId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AIModel</returns>
+        public async System.Threading.Tasks.Task<AIModel> GetAIModelAsync(string modelId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            ParInfinity.Client.ApiResponse<AIModel> localVarResponse = await GetAIModelWithHttpInfoAsync(modelId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a model (OpenAI format) One model your account can use. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="modelId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AIModel)</returns>
+        public async System.Threading.Tasks.Task<ParInfinity.Client.ApiResponse<AIModel>> GetAIModelWithHttpInfoAsync(string modelId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'modelId' is set
+            if (modelId == null)
+                throw new ParInfinity.Client.ApiException(400, "Missing required parameter 'modelId' when calling AIApi->GetAIModel");
+
+
+            ParInfinity.Client.RequestOptions localVarRequestOptions = new ParInfinity.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = ParInfinity.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ParInfinity.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("model_id", ParInfinity.Client.ClientUtils.ParameterToString(modelId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<AIModel>("/ai/openai/models/{model_id}/", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetAIModel", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -840,6 +1505,117 @@ namespace ParInfinity.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetAIRequest", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List models (OpenAI format) The models your account can use now. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>AIModelList</returns>
+        public AIModelList ListAIModels()
+        {
+            ParInfinity.Client.ApiResponse<AIModelList> localVarResponse = ListAIModelsWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List models (OpenAI format) The models your account can use now. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of AIModelList</returns>
+        public ParInfinity.Client.ApiResponse<AIModelList> ListAIModelsWithHttpInfo()
+        {
+            ParInfinity.Client.RequestOptions localVarRequestOptions = new ParInfinity.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = ParInfinity.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ParInfinity.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<AIModelList>("/ai/openai/models/", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListAIModels", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List models (OpenAI format) The models your account can use now. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AIModelList</returns>
+        public async System.Threading.Tasks.Task<AIModelList> ListAIModelsAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            ParInfinity.Client.ApiResponse<AIModelList> localVarResponse = await ListAIModelsWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List models (OpenAI format) The models your account can use now. 
+        /// </summary>
+        /// <exception cref="ParInfinity.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AIModelList)</returns>
+        public async System.Threading.Tasks.Task<ParInfinity.Client.ApiResponse<AIModelList>> ListAIModelsWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            ParInfinity.Client.RequestOptions localVarRequestOptions = new ParInfinity.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = ParInfinity.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ParInfinity.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<AIModelList>("/ai/openai/models/", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListAIModels", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
