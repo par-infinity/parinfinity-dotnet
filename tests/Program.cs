@@ -41,7 +41,7 @@ await Test("send, then a dead reused connection", async () =>
     Same("acba1293an", (await Send(c)).OriginationMessageId);
     await Fails<ResultUnknownException>(() => Send(c));
     var got = await Calls("reused-drop"); Same(2, got.Count);
-    Same("POST /api/v1/sms/send/ test-key parinfinity-dotnet/0.2.0", $"{got[0]["method"]} {got[0]["path"]} {got[0]["auth"]} {got[0]["agent"]}");
+    Same("POST /api/v1/sms/send/ test-key parinfinity-dotnet/0.2.1", $"{got[0]["method"]} {got[0]["path"]} {got[0]["auth"]} {got[0]["agent"]}");
     SameJson("""{"from":"12345","to":"12025550123","message":"Hi","bind_name":"b"}""", (string)got[0]["body"]);
 });
 var ops = JArray.Parse(await http.GetStringAsync(api + "/_ops")); Same(61, ops.Count);

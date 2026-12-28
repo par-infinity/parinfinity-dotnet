@@ -12,7 +12,7 @@
     <Description>.NET SDK for the PAR Infinity CPaaS API</Description>
     <Copyright>Copyright (c) 2026 PAR Infinity Ltd</Copyright>
     <RootNamespace>ParInfinity</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\ParInfinity.xml</DocumentationFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>

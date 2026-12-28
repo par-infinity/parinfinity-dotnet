@@ -77,7 +77,7 @@ namespace ParInfinity.Sdk
 
             var network = new HttpClientHandler { AllowAutoRedirect = false };
             _http = new HttpClient(new Transport(network, key, options)) { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
-            var configuration = new Configuration { BasePath = options.Host.TrimEnd('/'), UserAgent = "parinfinity-dotnet/0.2.0", Timeout = TimeSpan.Zero };
+            var configuration = new Configuration { BasePath = options.Host.TrimEnd('/'), UserAgent = "parinfinity-dotnet/0.2.1", Timeout = TimeSpan.Zero };
             configuration.ApiKey["Authorization"] = key;
             Sms = new SMSApi(_http, configuration);
             Account = new AccountApi(_http, configuration);
